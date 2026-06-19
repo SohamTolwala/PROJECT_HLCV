@@ -1,0 +1,20 @@
+universe                = docker
+docker_image            = nvidia/cuda:11.4.3-runtime-ubuntu20.04
+executable              = execute.sh
+
+# Script + args. data_root points at the cloned DeepPCB.
+arguments               = e0_smoke.py --data_root /home/hlcv_teamxxx/hlcv_proj/data/DeepPCB/PCBData
+
+output                  = /home/hlcv_teamxxx/condor_logs/e0_smoke.$(ClusterId).$(ProcId).out
+error                   = /home/hlcv_teamxxx/condor_logs/e0_smoke.$(ClusterId).$(ProcId).err
+log                     = /home/hlcv_teamxxx/condor_logs/e0_smoke.$(ClusterId).log
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+
+request_GPUs   = 1
+request_CPUs   = 4
+request_memory = 24G
+requirements   = UidDomain == "cs.uni-saarland.de"
++WantGPUHomeMounted = true
+queue 1
