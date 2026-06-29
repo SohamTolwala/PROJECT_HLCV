@@ -90,6 +90,8 @@ def main():
     ap.add_argument("--model_id", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--quant", default=None, choices=[None, "4bit", "8bit"],
                     help="4bit for 8GB laptop GPUs")
+    ap.add_argument("--lora_path", default=None,
+                    help="path to a trained LoRA adapter (fine-tuned activations)")
     ap.add_argument("--out_prefix", default="e1_cache")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--pad", type=int, default=16)
@@ -104,7 +106,8 @@ def main():
         print(f"[main] limited to {len(samples)} patches")
 
     split_map = read_split_sources(args.data_root)
-    model, processor = load_model(args.model_id, quant=args.quant)
+    model, processor = load_model(args.model_id, quant=args.quant,
+                                  lora_path=args.lora_path)
     cti = build_class_token_ids(processor)
 
     N = len(samples)

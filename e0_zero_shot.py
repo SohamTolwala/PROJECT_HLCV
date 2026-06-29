@@ -172,11 +172,13 @@ def load_deeppcb_patches(data_root, pad=16, none_per_image=1, seed=42):
 
 # ── Model ────────────────────────────────────────────────────────────────────
 
-def load_model(model_id, quant=None):
+def load_model(model_id, quant=None, lora_path=None):
     """Load Qwen2.5-VL and processor.
 
     quant: None -> full bf16/fp16 (needs ~7.5GB VRAM)
            '4bit' -> NF4 (~2.3GB, for 8GB laptops); '8bit' -> ~4GB
+    lora_path: optional path to a trained LoRA adapter to load on top
+               (for caching fine-tuned activations).
     Returns (model, processor).
     """
     from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
@@ -198,12 +200,16 @@ def load_model(model_id, quant=None):
 
     t0 = time.time()
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, **kwargs)
+    if lora_path:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, lora_path)
+        print(f"[model] loaded LoRA adapter from {lora_path}")
     model.eval()
     processor = AutoProcessor.from_pretrained(model_id)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"[model] loaded in {time.time() - t0:.1f}s | {n_params/1e9:.2f}B params "
-          f"| quant={quant or 'none'} | compute={compute_dtype} "
-          f"| device={next(model.parameters()).device}")
+          f"| quant={quant or 'none'} | lora={'yes' if lora_path else 'no'} "
+          f"| compute={compute_dtype} | device={next(model.parameters()).device}")
     return model, processor
 
 

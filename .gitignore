@@ -1,9 +1,26 @@
+# Python
 .venv/
 __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
+
+# Cluster / infra
 .ssh/
-DeepPCB/
 GPU_instructions/
+
+# Raw data (large, cloned separately)
+DeepPCB/
+
+# Large binary caches (activation arrays, model weights)
 *.npy
+*.npz
+output/lora_adapter/
+output/lora_smoke/
+output/corrupt_caches/
+
+# Keep all result JSONs, figures, and scripts tracked
+!output/*.json
+!output/*.png
+!output/*.pdf
+!output/*.md

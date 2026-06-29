@@ -1,0 +1,121 @@
+{
+  "args": {
+    "prefix": "output/e1_ft_cache",
+    "layer": 30,
+    "sweep": false,
+    "C": 1.0,
+    "out": "probe_defect_results.json"
+  },
+  "layer_used": 30,
+  "probe_defect_accuracy": 0.9869668246445498,
+  "probe_defect_macro_f1": 0.987247533275788,
+  "model_verbalized_accuracy_test": 0.9866706161137441,
+  "n_wrong_test": 45,
+  "verbalization_failures": 8,
+  "perception_failures": 37,
+  "verbalization_failure_frac": 0.17777777777777778,
+  "per_class": {
+    "copper": {
+      "n_wrong": 1,
+      "verb_frac": 0.0
+    },
+    "mousebite": {
+      "n_wrong": 8,
+      "verb_frac": 0.375
+    },
+    "none": {
+      "n_wrong": 7,
+      "verb_frac": 0.2857142857142857
+    },
+    "open": {
+      "n_wrong": 9,
+      "verb_frac": 0.1111111111111111
+    },
+    "pin-hole": {
+      "n_wrong": 8,
+      "verb_frac": 0.125
+    },
+    "short": {
+      "n_wrong": 4,
+      "verb_frac": 0.25
+    },
+    "spur": {
+      "n_wrong": 8,
+      "verb_frac": 0.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      426,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      563,
+      1,
+      3,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      431,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      5,
+      1,
+      556,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      413,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      2,
+      0,
+      0,
+      478,
+      0
+    ],
+    [
+      1,
+      2,
+      2,
+      1,
+      0,
+      4,
+      465
+    ]
+  ],
+  "classes": [
+    "copper",
+    "mousebite",
+    "none",
+    "open",
+    "pin-hole",
+    "short",
+    "spur"
+  ]
+}
